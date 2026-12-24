@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f8f2">
+<title>Les ancêtres de Victor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 22 2 18A14.6 14.6 0 0 1 7 10z' fill='%23cfc3a6'/%3E%3Cpath d='M16 22 7 10a15 15 0 0 1 9-3z' fill='%23a5d29e'/%3E%3Cpath d='M16 22V7a15 15 0 0 1 9 3z' fill='%2396b9c8'/%3E%3Cpath d='M16 22 25 10a14.6 14.6 0 0 1 5 8z' fill='%23cda4a4'/%3E%3Ccircle cx='16' cy='22' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/polices.css">
+<link rel="stylesheet" href="bibliotheques/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="saut" href="#vue">Aller au contenu</a>
+<main id="vue" tabindex="-1"><noscript><p>Ce site a besoin de JavaScript pour s’afficher.</p></noscript></main>
+<div class="flou" aria-hidden="true"></div>
+
+<header class="haut">
+  <button type="button" class="pilule titre" id="menu-titre" aria-haspopup="true" aria-expanded="false"><span>Les ancêtres de Victor</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+  <div id="centre"></div>
+  <div class="droite">
+    <button type="button" class="pilule" id="ouvrir-recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Rechercher</span><kbd id="raccourci">⌘ K</kbd></button>
+    <a class="rondb" href="#/accueil" aria-label="Présentation du site" title="Présentation du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.2v.1"/><circle cx="12" cy="12" r="9"/></svg></a>
+  </div>
+</header>
+
+<div class="bas">
+  <nav class="pilule" id="menu" aria-label="Rubriques">
+    <a href="#/arbre" data-r="arbre">Arbre</a>
+    <a href="#/documents" data-r="documents">Actes</a>
+    <a href="#/chronologie" data-r="chronologie">Frise</a>
+    <a href="#/carte" data-r="carte">Lieux</a>
+    <a href="#/recit" data-r="recit">Récit</a>
+  </nav>
+  <div id="outils"></div>
+</div>
+
+<div id="voile"></div>
+<aside id="panneau" tabindex="-1" aria-label="Fiche"></aside>
+<section id="visionneuse" role="dialog" aria-modal="true" aria-label="Acte en grand" tabindex="-1" hidden></section>
+<dialog id="recherche" aria-label="Rechercher une personne">
+  <div class="r-champ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="champ" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un nom ou un prénom" aria-label="Nom ou prénom"><button type="button" class="r-fermer">Fermer</button></div>
+  <div id="resultats" aria-live="polite"></div>
+</dialog>
+<div id="surgissant" hidden></div>
+<div id="bulle" aria-hidden="true"></div>
+
+<script src="donnees/donnees.js"></script>
+<script src="donnees/recit.js"></script>
+<script src="donnees/transcriptions.js"></script>
+<script src="bibliotheques/leaflet/leaflet.js"></script>
+<script src="js/base.js"></script>
+<script src="js/eventail.js"></script>
+<script src="js/fiches.js"></script>
+<script src="js/documents.js"></script>
+<script src="js/chronologie.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/recit.js"></script>
+<script src="js/recherche.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
